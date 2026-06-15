@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # E-Commerce Web Application
 
 A basic full-stack online store with product catalog, cart checkout, role-based login, admin product management, and order tracking.
@@ -51,3 +52,6 @@ The first account registered through the app is also promoted to `admin`, which 
 - `GET /api/orders` lists all orders for admins or the current user's orders.
 - `POST /api/orders` checks out the current cart and reduces stock.
 - `PATCH /api/orders/:id/status` updates an order status. Admin only.
+=======
+# E-Commerce-Web-Application
+>>>>>>> 01428dd6d0b6e86601c24824c7fb6d541b6eff5e
