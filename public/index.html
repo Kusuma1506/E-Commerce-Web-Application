@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commerce Desk</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Online Store</p>
+        <h1>Commerce Desk</h1>
+      </div>
+      <nav class="nav">
+        <button class="tab active" data-view="shop">Shop</button>
+        <button class="tab" data-view="orders">Orders</button>
+        <button class="tab admin-only hidden" data-view="admin">Admin</button>
+      </nav>
+      <div class="account">
+        <span id="userLabel">Guest</span>
+        <button id="authButton">Login</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="message" class="message hidden"></section>
+
+      <section id="authPanel" class="modal hidden">
+        <form id="authForm" class="dialog">
+          <button type="button" id="closeAuth" class="icon-button" aria-label="Close">×</button>
+          <h2>Sign in</h2>
+          <div class="mode-switch">
+            <button type="button" class="mode active" data-mode="login">Login</button>
+            <button type="button" class="mode" data-mode="register">Register</button>
+          </div>
+          <label>
+            Name
+            <input id="authName" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input id="authEmail" type="email" value="admin@example.com" autocomplete="email" required />
+          </label>
+          <label>
+            Password
+            <input id="authPassword" type="password" value="password123" autocomplete="current-password" required />
+          </label>
+          <button type="submit" class="primary">Continue</button>
+        </form>
+      </section>
+
+      <section id="shopView" class="view">
+        <div class="tools">
+          <input id="searchInput" placeholder="Search products" />
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="shop-layout">
+          <section id="productGrid" class="product-grid"></section>
+          <aside class="cart">
+            <div class="cart-header">
+              <h2>Cart</h2>
+              <span id="cartCount">0 items</span>
+            </div>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+              <span>Total</span>
+              <strong id="cartTotal">$0.00</strong>
+            </div>
+            <textarea id="shippingAddress" placeholder="Shipping address"></textarea>
+            <button id="checkoutButton" class="primary">Checkout</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="ordersView" class="view hidden">
+        <div class="section-title">
+          <h2>Order Tracking</h2>
+          <button id="refreshOrders">Refresh</button>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+      <section id="adminView" class="view hidden">
+        <div class="admin-layout">
+          <form id="productForm" class="product-form">
+            <h2>Product Management</h2>
+            <input id="productId" type="hidden" />
+            <label>Name<input id="productName" required /></label>
+            <label>Category<input id="productCategory" required /></label>
+            <label>Image URL<input id="productImage" required /></label>
+            <label>Price<input id="productPrice" type="number" min="0" step="0.01" required /></label>
+            <label>Stock<input id="productStock" type="number" min="0" step="1" required /></label>
+            <label>Description<textarea id="productDescription" required></textarea></label>
+            <div class="form-actions">
+              <button type="submit" class="primary">Save Product</button>
+              <button type="button" id="clearProduct">Clear</button>
+            </div>
+          </form>
+          <section>
+            <h2>Inventory</h2>
+            <div id="adminProducts" class="admin-products"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
